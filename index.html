@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasaí Burger | Catálogo Digital</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --card: #19191d;
+      --card-elev: #222228;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --accent: #f59e0b;
+      --text: #f9fafb;
+      --muted: #b4b4be;
+      --border: #2d2d35;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #271016 0%, var(--bg) 52%);
+      color: var(--text);
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 44px 16px 34px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.14), rgba(15, 15, 17, 0.92));
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .badge-info {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fcd34d;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+    }
+
+    .card.visivel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .card.visivel:hover {
+      transform: translateY(-4px) scale(1);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .card-media {
+      position: relative;
+      height: 165px;
+      background: var(--card-elev);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #111111;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 12, 15, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+    }
+
+    .cart-info {
+      font-size: 0.92rem;
+    }
+
+    .cart-info strong {
+      color: #fbbf24;
+      font-size: 1.06rem;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid #3f3f46;
+      color: #d4d4d8;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Brasaí Burger</h1>
+    <p>Lanches na chapa, artesanais, combos e porções com montagem rápida no celular</p>
+    <span class="badge-info">Role a página, escolha seus itens e envie o pedido pelo WhatsApp</span>
+  </header>
+
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrar('todos', this)">Tudo</button>
+      <button class="filter-btn" onclick="filtrar('xburgers', this)">X-Burgers &amp; Clássicos</button>
+      <button class="filter-btn" onclick="filtrar('artesanais', this)">Artesanais &amp; Frango</button>
+      <button class="filter-btn" onclick="filtrar('combos', this)">Combos</button>
+      <button class="filter-btn" onclick="filtrar('extras', this)">Porções &amp; Bebidas</button>
+    </div>
+
+    <section class="grid" id="catalogo"></section>
+
+    <footer>
+      Catálogo demonstrativo • Desenvolvido por Foxghost
+    </footer>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-info">
+      <span id="qtd-itens">0 itens</span> • Total: <strong id="total-valor">R$ 0,00</strong>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" onclick="limparCarrinho()">Limpar</button>
+      <button class="btn-whatsapp" id="btn-enviar" onclick="enviarWhatsApp()" disabled>Pedir no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // Número fictício de demonstração (não existe)
+    const WHATSAPP_LOJA = "5599999990000";
+
+    function criarArteBurger(titulo, corDestaque, camadas = 1) {
+      const segundaCamada = camadas >= 2 ? `
+        <rect x="188" y="206" width="224" height="12" rx="6" fill="#991b1b"/>
+        <rect x="178" y="220" width="244" height="22" rx="10" fill="#5c2d16"/>
+      ` : "";
+      const yBase = camadas >= 2 ? 246 : 222;
+      const yBase2 = camadas >= 2 ? 266 : 242;
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e1b22"/>
+              <stop offset="100%" stop-color="#33151d"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <circle cx="300" cy="175" r="115" fill="${corDestaque}" opacity="0.16"/>
+          <path d="M185 136 Q300 78 415 136 Z" fill="#d97706"/>
+          <rect x="180" y="140" width="240" height="15" rx="7" fill="#22c55e"/>
+          <rect x="182" y="157" width="236" height="13" rx="6" fill="#facc15"/>
+          <rect x="188" y="172" width="224" height="12" rx="6" fill="#991b1b"/>
+          <rect x="178" y="186" width="244" height="20" rx="10" fill="#5c2d16"/>
+          ${segundaCamada}
+          <path d="M185 ${yBase} Q300 ${yBase + 34} 415 ${yBase} L405 ${yBase2} Q300 ${yBase + 42} 195 ${yBase2} Z" fill="#b45309"/>
+          <text x="300" y="308" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    function criarArteBatata(titulo, corDestaque) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1f1b16"/>
+              <stop offset="100%" stop-color="#362412"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <circle cx="300" cy="170" r="115" fill="${corDestaque}" opacity="0.15"/>
+
+          <rect x="208" y="114" width="11" height="76" rx="3" transform="rotate(-22 213 152)" fill="#eab308"/>
+          <rect x="226" y="96" width="11" height="90" rx="3" transform="rotate(-15 231 141)" fill="#facc15"/>
+          <rect x="244" y="84" width="11" height="100" rx="3" transform="rotate(-9 249 134)" fill="#fde047"/>
+          <rect x="262" y="76" width="11" height="108" rx="3" transform="rotate(-4 267 130)" fill="#facc15"/>
+          <rect x="280" y="70" width="11" height="114" rx="3" fill="#fde047"/>
+          <rect x="298" y="70" width="11" height="114" rx="3" transform="rotate(2 303 127)" fill="#facc15"/>
+          <rect x="316" y="76" width="11" height="108" rx="3" transform="rotate(6 321 130)" fill="#eab308"/>
+          <rect x="334" y="86" width="11" height="98" rx="3" transform="rotate(12 339 135)" fill="#fde047"/>
+          <rect x="352" y="98" width="11" height="88" rx="3" transform="rotate(18 357 142)" fill="#facc15"/>
+          <rect x="370" y="114" width="11" height="76" rx="3" transform="rotate(24 375 152)" fill="#eab308"/>
+
+          <path d="M214 176 Q258 156 300 174 T386 176 L374 250 L226 250 Z" fill="#f59e0b"/>
+          <rect x="244" y="172" width="14" height="8" rx="2" fill="#7f1d1d"/>
+          <rect x="276" y="166" width="16" height="8" rx="2" fill="#991b1b"/>
+          <rect x="312" y="170" width="14" height="8" rx="2" fill="#7f1d1d"/>
+          <rect x="342" y="176" width="13" height="7" rx="2" fill="#991b1b"/>
+
+          <polygon points="212,186 388,186 364,256 236,256" fill="#e11d48"/>
+          <polygon points="258,186 342,186 330,256 270,256" fill="#be123c" opacity="0.45"/>
+
+          <text x="300" y="304" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    function criarArteLata(titulo, corLata) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#141b24"/>
+              <stop offset="100%" stop-color="#1b2c3d"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <circle cx="300" cy="170" r="108" fill="${corLata}" opacity="0.18"/>
+          <rect x="246" y="82" width="108" height="14" rx="6" fill="#cbd5e1"/>
+          <rect x="242" y="96" width="116" height="148" rx="14" fill="${corLata}"/>
+          <rect x="242" y="142" width="116" height="52" fill="#ffffff" opacity="0.18"/>
+          <circle cx="300" cy="168" r="24" fill="#ffffff" opacity="0.28"/>
+          <text x="300" y="174" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">350ML</text>
+          <rect x="246" y="244" width="108" height="12" rx="6" fill="#94a3b8"/>
+          <text x="300" y="304" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    function criarArteCombo(titulo, corDestaque) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e1722"/>
+              <stop offset="100%" stop-color="#361626"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#bg)"/>
+          <circle cx="300" cy="170" r="120" fill="${corDestaque}" opacity="0.16"/>
+
+          <path d="M115 152 Q190 112 265 152 Z" fill="#d97706"/>
+          <rect x="112" y="156" width="156" height="14" rx="6" fill="#22c55e"/>
+          <rect x="116" y="173" width="148" height="16" rx="7" fill="#5c2d16"/>
+          <path d="M115 192 Q190 218 265 192 L258 208 Q190 224 122 208 Z" fill="#b45309"/>
+
+          <rect x="292" y="114" width="8" height="62" rx="2" transform="rotate(-12 296 145)" fill="#facc15"/>
+          <rect x="305" y="106" width="8" height="70" rx="2" transform="rotate(-4 309 141)" fill="#fde047"/>
+          <rect x="318" y="104" width="8" height="72" rx="2" transform="rotate(3 322 140)" fill="#facc15"/>
+          <rect x="331" y="110" width="8" height="66" rx="2" transform="rotate(10 335 143)" fill="#eab308"/>
+          <rect x="344" y="118" width="8" height="58" rx="2" transform="rotate(16 348 147)" fill="#facc15"/>
+          <polygon points="282,174 366,174 354,224 294,224" fill="#e11d48"/>
+
+          <rect x="396" y="106" width="54" height="8" rx="4" fill="#cbd5e1"/>
+          <rect x="393" y="114" width="60" height="94" rx="8" fill="#e11d48"/>
+          <rect x="393" y="142" width="60" height="34" fill="#ffffff" opacity="0.22"/>
+          <circle cx="423" cy="159" r="11" fill="#ffffff" opacity="0.35"/>
+          <rect x="396" y="208" width="54" height="8" rx="4" fill="#94a3b8"/>
+
+          <text x="300" y="304" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="21" font-weight="bold">${titulo}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    const produtos = [
+      {
+        id: 1,
+        nome: "X-Bacon",
+        categoria: "xburgers",
+        tag: "Mais pedido",
+        img: criarArteBurger("X-BACON", "#f59e0b", 1),
+        desc: "Pão, hambúrguer na chapa, bacon crocante, queijo, alface, tomate e molho da casa.",
+        preco: 23.00
+      },
+      {
+        id: 2,
+        nome: "X-Tudo",
+        categoria: "xburgers",
+        tag: "Clássico",
+        img: criarArteBurger("X-TUDO", "#e11d48", 1),
+        desc: "Pão, hambúrguer, bacon, queijo, presunto, ovo, milho, batata palha, alface e tomate.",
+        preco: 26.00
+      },
+      {
+        id: 3,
+        nome: "X-Tudão",
+        categoria: "xburgers",
+        tag: "Caprichado",
+        img: criarArteBurger("X-TUDAO", "#f97316", 2),
+        desc: "Dois hambúrgueres, bacon em dobro, calabresa, queijo, presunto, ovo, milho, batata palha, alface e tomate.",
+        preco: 34.00
+      },
+      {
+        id: 4,
+        nome: "X-Salada",
+        categoria: "xburgers",
+        tag: "Tradicional",
+        img: criarArteBurger("X-SALADA", "#22c55e", 1),
+        desc: "Pão, hambúrguer, queijo, alface fresca, tomate e maionese temperada.",
+        preco: 19.00
+      },
+      {
+        id: 5,
+        nome: "X-Calabresa",
+        categoria: "xburgers",
+        tag: "Na chapa",
+        img: criarArteBurger("X-CALABRESA", "#ef4444", 1),
+        desc: "Pão, hambúrguer, calabresa acebolada na chapa, queijo, alface e tomate.",
+        preco: 22.00
+      },
+      {
+        id: 6,
+        nome: "Brasaí Smash Duplo",
+        categoria: "artesanais",
+        tag: "Destaque",
+        img: criarArteBurger("SMASH DUPLO", "#fbbf24", 2),
+        desc: "Pão brioche, dois smash burgers selados na chapa, cheddar cremoso, bacon e molho Brasaí.",
+        preco: 29.00
+      },
+      {
+        id: 7,
+        nome: "Cheddar & Cebola Caramelizada",
+        categoria: "artesanais",
+        tag: "Artesanal",
+        img: criarArteBurger("CHEDDAR DUPLO", "#f59e0b", 1),
+        desc: "Pão brioche, blend na brasa, creme cheddar e cebola caramelizada.",
+        preco: 28.00
+      },
+      {
+        id: 8,
+        nome: "Chicken Crispy Burger",
+        categoria: "artesanais",
+        tag: "Frango",
+        img: criarArteBurger("CHICKEN CRISPY", "#eab308", 1),
+        desc: "Pão brioche, filé de frango empanado crocante, queijo, alface e maionese da casa.",
+        preco: 24.00
+      },
+      {
+        id: 9,
+        nome: "Combo Galera",
+        categoria: "combos",
+        tag: "Combo",
+        img: criarArteCombo("COMBO GALERA", "#e11d48"),
+        desc: "2 X-Tudo completos, porção média de batata frita e 1 refrigerante 1L.",
+        preco: 62.00
+      },
+      {
+        id: 10,
+        nome: "Combo Brasaí",
+        categoria: "combos",
+        tag: "Economia",
+        img: criarArteCombo("COMBO BRASAI", "#f59e0b"),
+        desc: "1 Brasaí Smash Duplo, batata frita pequena e 1 refrigerante lata 350ml.",
+        preco: 38.00
+      },
+      {
+        id: 11,
+        nome: "Batata com Cheddar e Bacon",
+        categoria: "extras",
+        tag: "Porção",
+        img: criarArteBatata("BATATA ESPECIAL", "#facc15"),
+        desc: "Batata frita sequinha coberta com cheddar cremoso e cubos de bacon.",
+        preco: 24.00
+      },
+      {
+        id: 12,
+        nome: "Refrigerante Lata 350ml",
+        categoria: "extras",
+        tag: "Bebida",
+        img: criarArteLata("REFRI 350ML", "#e11d48"),
+        desc: "Lata 350ml bem gelada para acompanhar seu lanche.",
+        preco: 6.00
+      }
+    ];
+
+    let carrinho = {};
+    let observer = null;
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function ativarAnimacaoScroll() {
+      if (observer) observer.disconnect();
+
+      const cards = document.querySelectorAll(".card");
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visivel");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${Math.min(idx * 55, 280)}ms`;
+        observer.observe(card);
+      });
+    }
+
+    function renderizarProdutos(lista) {
+      const container = document.getElementById("catalogo");
+      container.innerHTML = lista.map(p => `
+        <article class="card">
+          <div class="card-media">
+            <span class="tag">${p.tag}</span>
+            <img src="${p.img}" alt="${p.nome}" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.nome}</h2>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">${formatarMoeda(p.preco)}</span>
+              <button class="btn-add" onclick="adicionar(${p.id})">+ Adicionar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      ativarAnimacaoScroll();
+    }
+
+    function filtrar(categoria, botao) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      botao.classList.add("active");
+
+      if (categoria === "todos") {
+        renderizarProdutos(produtos);
+      } else {
+        renderizarProdutos(produtos.filter(p => p.categoria === categoria));
+      }
+    }
+
+    function adicionar(id) {
+      carrinho[id] = (carrinho[id] || 0) + 1;
+      atualizarBarra();
+    }
+
+    function limparCarrinho() {
+      carrinho = {};
+      atualizarBarra();
+    }
+
+    function atualizarBarra() {
+      let totalItens = 0;
+      let totalValor = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        if (item) {
+          totalItens += carrinho[id];
+          totalValor += item.preco * carrinho[id];
+        }
+      }
+
+      document.getElementById("qtd-itens").textContent = `${totalItens} ${totalItens === 1 ? "item" : "itens"}`;
+      document.getElementById("total-valor").textContent = formatarMoeda(totalValor);
+      document.getElementById("btn-enviar").disabled = totalItens === 0;
+    }
+
+    function enviarWhatsApp() {
+      let linhas = ["Olá! Gostaria de fazer o seguinte pedido no Brasaí Burger:", ""];
+      let total = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        const qtd = carrinho[id];
+        const subtotal = item.preco * qtd;
+        total += subtotal;
+        linhas.push(`- ${qtd}x ${item.nome} (${formatarMoeda(subtotal)})`);
+      }
+
+      linhas.push("", `*Total estimado:* ${formatarMoeda(total)}`);
+      const texto = encodeURIComponent(linhas.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${texto}`, "_blank");
+    }
+
+    renderizarProdutos(produtos);
+  </script>
+</body>
+</html>
